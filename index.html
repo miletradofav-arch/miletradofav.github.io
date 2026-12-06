@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manuel Delgado | Abogado Civil y Laboral</title>
     <meta name="description" content="Abogado especializado en arrendamientos, desahucios, inmobiliario, herencias y derecho laboral. Asesoramiento en inversión de pisos okupados.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
     <nav class="navbar">
@@ -205,7 +205,7 @@
                 </div>
 
                 <div class="contact-form-wrapper">
-                    <form class="contact-form" action="#" method="POST">
+                    <form class="contact-form" novalidate>
                         <div class="form-group">
                             <label for="nombre">Nombre completo *</label>
                             <input type="text" id="nombre" name="nombre" required>
@@ -234,11 +234,17 @@
                             <label for="mensaje">Mensaje *</label>
                             <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Describe brevemente tu caso..."></textarea>
                         </div>
+                        <div class="campo-trampa" aria-hidden="true">
+                            <label for="web">No rellenes este campo</label>
+                            <input type="text" id="web" name="web" tabindex="-1" autocomplete="off">
+                        </div>
                         <div class="form-privacy">
                             <input type="checkbox" id="privacy" name="privacy" required>
-                            <label for="privacy">Acepto la política de privacidad y el tratamiento de mis datos.</label>
+                            <label for="privacy">He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</label>
                         </div>
+                        <p class="form-info"><small>Responsable: el titular del despacho (ver <a href="aviso-legal.html">aviso legal</a>). Finalidad: responder a tu consulta. Tus datos se guardan en servidores de la Unión Europea y no se ceden a terceros salvo obligación legal. Puedes ejercer tus derechos escribiendo a miletradofav@gmail.com. Más información en la <a href="privacidad.html">política de privacidad</a>.</small></p>
                         <button type="submit" class="btn btn-primary btn-full">Enviar Consulta</button>
+                        <div class="form-status" role="status" aria-live="polite"></div>
                     </form>
                 </div>
             </div>
@@ -272,13 +278,25 @@
             <div class="footer-bottom">
                 <p>&copy; 2026 miletradofav. Todos los derechos reservados.</p>
                 <p class="legal-text">Ejercicio en Madrid-Andalucía</p>
+                <nav class="footer-legal" aria-label="Información legal">
+                    <a href="aviso-legal.html">Aviso legal</a>
+                    <a href="privacidad.html">Política de privacidad</a>
+                    <a href="cookies.html">Política de cookies</a>
+                    <button type="button" class="abrir-cookies">Configurar cookies</button>
+                </nav>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+        <p>Usamos un chat de atención (Tidio) que instala cookies de terceros. Solo se activa si lo aceptas. Más información en la <a href="cookies.html">política de cookies</a>.</p>
+        <div class="cookie-actions">
+            <button type="button" class="cookies-rechazar">Rechazar</button>
+            <button type="button" class="cookies-aceptar">Aceptar el chat</button>
+        </div>
+    </div>
 
-    <!-- Chatbot Tidio -->
-    <script src="//code.tidio.co/gui8lkp4mgtvp6pp36vmp47he2pr5knd.js" async></script>
+    <script src="js/consentimiento.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

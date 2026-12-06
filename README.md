@@ -131,3 +131,12 @@ Escríbeme y te guío paso a paso. 🚀
 ---
 
 *Creado por tu asistente IA - Febrero 2026*
+
+---
+
+## Formulario, páginas legales y cookies (diciembre 2026)
+
+- El formulario de contacto guarda cada consulta en la tabla `consultas_web` de Supabase (servidores en Irlanda). La clave de `js/main.js` es pública por diseño: la tabla solo deja **añadir** consultas, no leerlas.
+- `aviso-legal.html`, `privacidad.html` y `cookies.html`: lo resaltado en amarillo son datos que el titular debe completar antes de publicar.
+- El chat Tidio solo se carga si el visitante lo acepta en el aviso de cookies (`js/consentimiento.js`).
+- Las fuentes se sirven desde la carpeta `fonts/` (licencia SIL OFL), sin conexión a Google.
