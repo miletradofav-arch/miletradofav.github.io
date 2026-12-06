@@ -63,30 +63,76 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Form submission
+    // Formulario de contacto: guarda la consulta en la bandeja del despacho (Supabase, servidores en Irlanda).
+    // La clave es pública por diseño: la tabla solo permite AÑADIR consultas, nunca leerlas.
+    const BANDEJA_URL = 'https://mlgxlcjtiwqodmqafjao.supabase.co/rest/v1/consultas_web';
+    const BANDEJA_CLAVE = 'sb_publishable_ZvPlm05FidI8zWrcIickxg_KVNIbYf9';
+
     const contactForm = document.querySelector('.contact-form');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        const estado = contactForm.querySelector('.form-status');
+        const boton = contactForm.querySelector('button[type="submit"]');
+
+        const avisar = (tipo, texto) => {
+            estado.className = 'form-status ' + tipo;
+            estado.textContent = texto;
+        };
+
+        contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData);
-            
-            // Simple validation
+
+            const data = Object.fromEntries(new FormData(contactForm));
+
+            // Campo trampa: si un robot lo rellena, se finge el envío y no se guarda nada.
+            if (data.web) {
+                avisar('ok', 'Gracias. Hemos recibido tu consulta.');
+                contactForm.reset();
+                return;
+            }
+
             if (!data.nombre || !data.email || !data.asunto || !data.mensaje) {
-                alert('Por favor, completa todos los campos obligatorios.');
+                avisar('error', 'Por favor, completa todos los campos obligatorios.');
                 return;
             }
-            
+            if (!contactForm.querySelector('#email').checkValidity()) {
+                avisar('error', 'Revisa el correo electrónico: parece incompleto.');
+                return;
+            }
             if (!data.privacy) {
-                alert('Debes aceptar la política de privacidad.');
+                avisar('error', 'Para enviar la consulta debes aceptar la política de privacidad.');
                 return;
             }
-            
-            // Show success message (in production, send to backend)
-            alert('¡Gracias por tu consulta! Te contactaré lo antes posible.');
-            contactForm.reset();
+
+            boton.disabled = true;
+            boton.textContent = 'Enviando…';
+
+            try {
+                const respuesta = await fetch(BANDEJA_URL, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': BANDEJA_CLAVE,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify({
+                        nombre: data.nombre.trim(),
+                        email: data.email.trim(),
+                        telefono: (data.telefono || '').trim() || null,
+                        asunto: data.asunto,
+                        mensaje: data.mensaje.trim(),
+                        acepta_privacidad: true,
+                        pagina: window.location.pathname
+                    })
+                });
+                if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+                avisar('ok', 'Gracias. Hemos recibido tu consulta y te responderemos lo antes posible.');
+                contactForm.reset();
+            } catch (err) {
+                avisar('error', 'No hemos podido enviar la consulta. Escríbenos a miletradofav@gmail.com o llama al +34 669 219 759.');
+            } finally {
+                boton.disabled = false;
+                boton.textContent = 'Enviar Consulta';
+            }
         });
     }
     

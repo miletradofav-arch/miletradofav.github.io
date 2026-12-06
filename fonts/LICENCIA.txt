@@ -1,0 +1,10 @@
+Fuentes incluidas en esta carpeta (subconjunto latino, formato woff2):
+
+- Playfair Display, (c) The Playfair Display Project Authors.
+- Source Sans Pro, (c) Adobe.
+
+Ambas se distribuyen bajo la SIL Open Font License, versión 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+
+Se alojan en la propia web para que el navegador del visitante no
+se conecte a servidores de Google al cargar la página.
