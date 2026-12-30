@@ -84,9 +84,27 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             
-            // Show success message (in production, send to backend)
-            alert('¡Gracias por tu consulta! Te contactaré lo antes posible.');
-            contactForm.reset();
+            // La web no guarda la consulta: prepara el mensaje en el correo o WhatsApp del visitante.
+            const asuntoTexto = contactForm.querySelector('#asunto').selectedOptions[0].textContent;
+            const texto = [
+                'Nombre: ' + data.nombre,
+                'Correo: ' + data.email,
+                'Teléfono: ' + (data.telefono || 'no indicado'),
+                'Tipo de consulta: ' + asuntoTexto,
+                '',
+                data.mensaje
+            ].join('\r\n');
+            const estado = contactForm.querySelector('.form-status');
+            const porWhatsApp = e.submitter && e.submitter.value === 'whatsapp';
+
+            if (porWhatsApp) {
+                window.open('https://wa.me/34669219759?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+                estado.textContent = 'Falta un paso: pulsa enviar en WhatsApp. Si no se ha abierto, escribe al +34 669 219 759.';
+            } else {
+                window.location.href = 'mailto:miletradofav@gmail.com?subject=' +
+                    encodeURIComponent('Consulta web: ' + asuntoTexto) + '&body=' + encodeURIComponent(texto);
+                estado.textContent = 'Falta un paso: pulsa enviar en tu correo. Si no se ha abierto, escribe a miletradofav@gmail.com o llama al +34 669 219 759.';
+            }
         });
     }
     
