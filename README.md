@@ -131,3 +131,12 @@ Escríbeme y te guío paso a paso. 🚀
 ---
 
 *Creado por tu asistente IA - Febrero 2026*
+
+---
+
+## Formulario, páginas legales y cookies (diciembre 2026)
+
+- El formulario de contacto no guarda datos: prepara la consulta en el correo o WhatsApp del visitante (`js/main.js`).
+- `aviso-legal.html`, `privacidad.html` y `cookies.html`: en el aviso legal faltan NIF, Colegio, número de colegiado y título.
+- El chat Tidio solo se carga si el visitante lo acepta en el aviso de cookies (`js/consentimiento.js`).
+- Las fuentes se sirven desde la carpeta `fonts/` (licencia SIL OFL), sin conexión a Google.

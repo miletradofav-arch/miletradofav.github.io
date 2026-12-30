@@ -39,7 +39,8 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const destino = this.getAttribute('href');
+            const target = destino === '#' ? document.body : document.querySelector(destino);
             if (target) {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
@@ -94,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 '',
                 data.mensaje
             ].join('\r\n');
-            const estado = contactForm.querySelector('.form-status');
+            const estado = contactForm.querySelector('.form-hint');
             const porWhatsApp = e.submitter && e.submitter.value === 'whatsapp';
 
             if (porWhatsApp) {
